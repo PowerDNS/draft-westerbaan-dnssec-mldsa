@@ -145,7 +145,9 @@ ML-DSA-44 DNSKEY, its corresponding DS record, and an RRSIG over an MX
 RRset.  The key was generated deterministically from the 32-octet seed
 shown in the PrivateKey field, and the signature was produced using the
 deterministic variant of ML-DSA (rnd set to all zeroes) so that the
-example is byte-for-byte reproducible.  Because of the size of ML-DSA-44
+example is byte-for-byte reproducible.  As noted in {{Security}},
+signer implementations may choose to not use the deterministic variant.
+Because of the size of ML-DSA-44
 keys and signatures, the base64-encoded values are wrapped.
 
 ~~~
@@ -249,7 +251,7 @@ example.com. 3600 IN RRSIG MX 18 2 3600 (
              6/H+DhguNzs/VFVbg5SXo62wztPoAAAAAAAAAAAAAA0jNEY= )
 ~~~
 
-# Security Considerations
+# Security Considerations  {#Security}
 
 ## ML-DSA
 The security considerations of {{FIPS204}} apply.
