@@ -102,6 +102,14 @@ ML-DSA parameter sets, which makes it the most suitable for use in the DNS.
 
 {::boilerplate bcp14-tagged}
 
+# Key generation
+
+ML-DSA key generation uses the ML-DSA.KeyGen_internal algorithm
+defined in {{FIPS204}} section 6.1 and not the ML-DSA.KeyGen algorithm,
+as only the former allows the private key seed to be emitted,
+and the private key format (as described in {{Examples}}) uses the seed,
+not the 2560-octet private key value derived from it.
+
 # DNSKEY Resource Records
 
 An ML-DSA-44 public key consists of a 1312-octet value as produced by
@@ -130,7 +138,7 @@ The algorithm number associated with the use of ML-DSA-44 in DS, DNSKEY,
 and RRSIG resource records is 18.  This registration is fully defined
 in the IANA Considerations section.
 
-# Examples
+# Examples  {#Examples}
 
 The following example, in the style of Section 6 of {{RFC6605}}, shows an
 ML-DSA-44 DNSKEY, its corresponding DS record, and an RRSIG over an MX
