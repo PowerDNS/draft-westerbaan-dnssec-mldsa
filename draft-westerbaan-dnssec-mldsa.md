@@ -251,20 +251,6 @@ considerations for implementing ML-DSA, including guidance on the
 choice of hedged vs deterministic variants. These considerations
 apply when ML-DSA is used for DNSSEC and especially during online signing.
 
-## Downgrades
-
-Section 5.11 of {{RFC6840}} recommends validators to accept any single
-valid path. Such lenient validators are vulnerable to a downgrade attack:
-if a zone is signed by ML-DSA-44 and a quantum-vulnerable algorithm,
-then a quantum attacker can strip the ML-DSA-44 signatures, and have the
-lenient validator accept the forged quantum-vulnerable signature.
-
-This does not apply if the lenient validator does not accept any
-quantum-vulnerable algorithms or if the zone is only signed by ML-DSA-44.
-A validator that insists on the presence of a valid ML-DSA-44 RRSIG
-when the availability is advertised in the zones DS RRset, also evades the
-downgrade.
-
 # IANA Considerations
 
 IANA has added the following entry to the "Domain Name System Security (DNSSEC)
