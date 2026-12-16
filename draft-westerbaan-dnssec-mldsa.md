@@ -256,7 +256,7 @@ The security considerations of {{FIPS204}} apply.
 
 In particular sections 3.4 and 3.6 of {{FIPS204}} discuss additional
 considerations for implementing ML-DSA, including guidance on the
-choice of hedged vs deterministic variants. These considerations
+choice of hedged vs. deterministic variants. These considerations
 apply when ML-DSA is used for DNSSEC and especially during online signing.
 
 # IANA Considerations
